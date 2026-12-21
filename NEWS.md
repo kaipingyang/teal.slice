@@ -3,12 +3,14 @@
 ### Enhancements
 
 * The filter overview computes the unfiltered observation and subject counts once per dataset (#700).
+* Vectorize state handling for filters on numeric and date vectors (#715). 
 * Selections made in the filter cards (checkboxes, radio buttons, date and date-time ranges and the "Keep NA" / "Keep Inf" checkboxes) are applied 200 ms after the last change, as the numeric range input already was, so quick consecutive clicks filter the data once. Changes set through the API are not delayed (#711).
 
 ### Bug fixes
 
 * Fixed column type changes and row duplication in filtered child datasets caused by the join with the parent (#527).
 * Fixed placement of add filter button to avoid conflicting with sidebar resizing (#694).
+* Fixed the filter state changing without user interaction (#577).
 * Fixed the filter call of `ChoicesFilterState` when no value is selected: numeric, `Date` and `POSIXct`/`POSIXlt` values keep their class, and with limited `choices` all values are excluded, so the filtered data is empty (#706).
 
 ### Miscellaneous
