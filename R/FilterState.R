@@ -766,7 +766,7 @@ FilterState <- R6::R6Class( # nolint
             }
           }
         )
-        keep_na_debounced <- debounce_selection(reactive(input$value))
+        keep_na_debounced <- debounce_selection(reactive(input$value), id = private$get_id())
         private$session_bindings[[session$ns("keep_na_debounce")]] <- keep_na_debounced
         keep_na_value <- keep_na_debounced$value
         private$session_bindings[[session$ns("keep_na")]] <- observeEvent(

@@ -467,7 +467,7 @@ RangeFilterState <- R6::R6Class( # nolint
           logger::log_debug("RangeFilterState$server initializing, id: { private$get_id() }")
 
           # Capture manual input with debounce.
-          selection_debounced <- debounce_selection(reactive(input$selection_manual))
+          selection_debounced <- debounce_selection(reactive(input$selection_manual), id = private$get_id())
           private$session_bindings[[session$ns("selection_manual_debounce")]] <- selection_debounced
           selection_manual <- selection_debounced$value
 
@@ -727,7 +727,7 @@ RangeFilterState <- R6::R6Class( # nolint
           }
         )
 
-        keep_inf_debounced <- debounce_selection(reactive(input$value))
+        keep_inf_debounced <- debounce_selection(reactive(input$value), id = private$get_id())
         private$session_bindings[[session$ns("keep_inf_debounce")]] <- keep_inf_debounced
         keep_inf_value <- keep_inf_debounced$value
         private$session_bindings[[session$ns("keep_inf")]] <- observeEvent(

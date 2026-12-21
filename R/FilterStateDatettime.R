@@ -420,7 +420,7 @@ DatetimeFilterState <- R6::R6Class( # nolint
           )
 
 
-          start_debounced <- debounce_selection(reactive(input$selection_start))
+          start_debounced <- debounce_selection(reactive(input$selection_start), id = private$get_id())
           private$session_bindings[[session$ns("selection_start_debounce")]] <- start_debounced
           selection_start <- start_debounced$value
           private$session_bindings[[session$ns("selection_start")]] <- observeEvent(
@@ -451,7 +451,7 @@ DatetimeFilterState <- R6::R6Class( # nolint
             }
           )
 
-          end_debounced <- debounce_selection(reactive(input$selection_end))
+          end_debounced <- debounce_selection(reactive(input$selection_end), id = private$get_id())
           private$session_bindings[[session$ns("selection_end_debounce")]] <- end_debounced
           selection_end <- end_debounced$value
           private$session_bindings[[session$ns("selection_end")]] <- observeEvent(

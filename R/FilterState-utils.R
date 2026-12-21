@@ -302,59 +302,54 @@ fetch_bs_color <- function(color, alpha = NULL) {
 #' Delays `r` like [shiny::debounce()]: the returned `value` changes `millis` milliseconds after the
 #' last change of `r`, so a burst of changes is applied once, with the last value.
 #'
-#' The delay is driven by two observers. Unlike [shiny::debounce()], which keeps its observers until
-#' the session ends, they are stopped by `destroy`. Store the returned list in
-#' `private$session_bindings` so that the observers are destroyed together with the filter card.
+#' The delay is driven by one observer. Unlike [shiny::debounce()], which keeps its observers until
+#' the session ends, it is stopped by `destroy`. Store the returned list in
+#' `private$session_bindings` so that the observer is destroyed together with the filter card.
 #'
 #' @param r (`reactive`) returning the value of the input.
 #' @param millis (`numeric(1)`) delay in milliseconds, `0` for no delay.
+#' @param id (`character(1)`) filter id used in the log messages.
 #'
 #' @return `list` with elements:
 #' - `value` (`reactive`) the delayed value, `r` itself when `millis` is `0`.
-#' - `destroy` (`function`) stopping the observers.
+#' - `destroy` (`function`) stopping the observer.
 #'
 #' @keywords internal
-debounce_selection <- function(r, millis = 200) {
+debounce_selection <- function(r, millis = 200, id = "") {
   checkmate::assert_function(r)
   checkmate::assert_number(millis, lower = 0, finite = TRUE)
+  checkmate::assert_string(id)
   if (millis == 0) {
     return(list(value = r, destroy = function() invisible(NULL)))
   }
 
-  n_changes <- 0
+  trigger <- reactiveVal(0) # incremented when the delayed value is applied
   first_run <- TRUE
-  pending <- reactiveVal(NULL) # number of the change waiting to be applied
-  trigger <- reactiveVal(0) # incremented when the waiting change is applied
+  last_value <- NULL
+  waiting <- FALSE
 
-  tracker <- observe(priority = 100, {
-    try(r(), silent = TRUE)
+  # Runs when `r` changes and when the delay has passed: a new value (re)starts the delay,
+  # an unchanged value after the delay applies it.
+  timer <- observe(priority = 100, {
+    value <- tryCatch(r(), error = function(e) e)
     if (first_run) {
       first_run <<- FALSE
-    } else {
-      n_changes <<- n_changes + 1
-      pending(n_changes)
-    }
-  })
-
-  waited_for <- NULL
-  timer <- observe(priority = 100, {
-    change <- pending()
-    if (is.null(change)) {
-      return(NULL)
-    }
-    if (identical(change, waited_for)) { # no change during the delay
-      pending(NULL)
-      trigger(isolate(trigger()) + 1)
-    } else { # (re)start the delay
-      waited_for <<- change
+      last_value <<- value
+    } else if (!identical(value, last_value)) {
+      last_value <<- value
+      waiting <<- TRUE
+      logger::log_debug("debounce_selection input changed, applied in { millis } ms if unchanged, id: { id }")
       invalidateLater(millis)
+    } else if (waiting) {
+      waiting <<- FALSE
+      logger::log_debug("debounce_selection applying input, id: { id }")
+      trigger(isolate(trigger()) + 1)
     }
   })
 
   list(
     value = eventReactive(trigger(), r(), ignoreNULL = FALSE),
     destroy = function() {
-      tracker$destroy()
       timer$destroy()
       invisible(NULL)
     }

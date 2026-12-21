@@ -15,7 +15,7 @@ debounce_selection(r, millis = 200)
 \code{list} with elements:
 \itemize{
 \item \code{value} (\code{reactive}) the delayed value, \code{r} itself when \code{millis} is \code{0}.
-\item \code{destroy} (\code{function}) stopping the observers.
+\item \code{destroy} (\code{function}) stopping the observer.
 }
 }
 \description{
@@ -23,8 +23,8 @@ Delays \code{r} like \code{\link[shiny:debounce]{shiny::debounce()}}: the return
 last change of \code{r}, so a burst of changes is applied once, with the last value.
 }
 \details{
-The delay is driven by two observers. Unlike \code{\link[shiny:debounce]{shiny::debounce()}}, which keeps its observers until
-the session ends, they are stopped by \code{destroy}. Store the returned list in
-\code{private$session_bindings} so that the observers are destroyed together with the filter card.
+The delay is driven by one observer. Unlike \code{\link[shiny:debounce]{shiny::debounce()}}, which keeps its observers until
+the session ends, it is stopped by \code{destroy}. Store the returned list in
+\code{private$session_bindings} so that the observer is destroyed together with the filter card.
 }
 \keyword{internal}

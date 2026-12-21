@@ -482,7 +482,7 @@ ChoicesFilterState <- R6::R6Class( # nolint
           })
 
           private$session_bindings[[session$ns("selection")]] <- if (private$is_checkboxgroup()) {
-            selection_debounced <- debounce_selection(reactive(input$selection))
+            selection_debounced <- debounce_selection(reactive(input$selection), id = private$get_id())
             private$session_bindings[[session$ns("selection_debounce")]] <- selection_debounced
             selection <- selection_debounced$value
             observeEvent(
