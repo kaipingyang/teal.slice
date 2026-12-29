@@ -1109,6 +1109,7 @@ testthat::describe("test ChoicesFilterState server", {
         session$flushReact()
         # The browser reports checked values in the order of the choices, not of `selected`.
         session$setInputs(`iris-filter-iris_Species-inputs-selection` = c("versicolor", "virginica"))
+        session$elapse(200) # filter card selections are applied 200 ms after the last change
         testthat::expect_identical(
           get_filter_state(filtered_data)[[1]]$selected,
           c("virginica", "versicolor")
@@ -1129,7 +1130,9 @@ testthat::describe("test ChoicesFilterState server", {
       expr = {
         session$flushReact()
         session$setInputs(`iris-filter-iris_Species-inputs-selection` = c("versicolor", "virginica"))
+        session$elapse(200) # filter card selections are applied 200 ms after the last change
         session$setInputs(`iris-filter-iris_Species-inputs-selection` = "setosa")
+        session$elapse(200) # filter card selections are applied 200 ms after the last change
         session$setInputs(`iris-filter-iris_Species-back` = 1L)
         testthat::expect_identical(
           get_filter_state(filtered_data)[[1]]$selected,
@@ -1154,6 +1157,7 @@ testthat::describe("test ChoicesFilterState server", {
           expr = {
             session$flushReact()
             session$setInputs(`iris-filter-iris_Species-inputs-selection` = c("versicolor", "virginica"))
+            session$elapse(200) # filter card selections are applied 200 ms after the last change
             session$setInputs(`iris-filter-iris_Species-inputs-selection_open` = FALSE)
             testthat::expect_identical(
               get_filter_state(filtered_data)[[1]]$selected,
@@ -1180,6 +1184,7 @@ testthat::describe("test LogicalFilterState server", {
       expr = {
         session$flushReact()
         session$setInputs(`df-filter-df_lgl-inputs-selection` = c("TRUE", "FALSE"))
+        session$elapse(200) # filter card selections are applied 200 ms after the last change
         testthat::expect_identical(
           get_filter_state(filtered_data)[[1]]$selected,
           c(FALSE, TRUE)
@@ -1217,6 +1222,7 @@ testthat::describe("test DatetimeFilterState server", {
       expr = {
         session$flushReact()
         session$setInputs(`df-filter-df_dt-inputs-selection_start` = posixct[9])
+        session$elapse(200) # filter card selections are applied 200 ms after the last change
         testthat::expect_equal(get_filter_state(filtered_data)[[1]]$selected, posixct[c(3, 7)])
       }
     )
@@ -1234,6 +1240,7 @@ testthat::describe("test DatetimeFilterState server", {
       expr = {
         session$flushReact()
         session$setInputs(`df-filter-df_dt-inputs-selection_end` = posixct[1])
+        session$elapse(200) # filter card selections are applied 200 ms after the last change
         testthat::expect_equal(get_filter_state(filtered_data)[[1]]$selected, posixct[c(3, 7)])
       }
     )
