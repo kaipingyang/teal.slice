@@ -16,13 +16,15 @@
 #
 # BENCH_MODULE_MS (default 0) adds that much work to the downstream observer, standing for a teal
 # module that recomputes its output from the filtered data. BENCH_CLASSES restricts the classes.
+# BENCH_BURST (default 5, at most 5) and BENCH_GAP (default 50) set the number of changes in the
+# burst and the milliseconds between them.
 #
 # Measures:
 #   apply_ms   wall time of the reactive flush that applies one change (filter state, card counts,
 #              filtered data); median over REPS
 #   filter_ms  of which the downstream observer computing the filtered data; median
 #   single_ms  time from one change to the filtered data being updated; median
-#   burst_*    5 changes 50 ms apart: number of recomputes of the filtered data and time from
+#   burst_*    BENCH_BURST changes BENCH_GAP ms apart: number of recomputes of the filtered data and time from
 #              the first change until the filtered data reflects the last one
 suppressPackageStartupMessages({
   library(shiny)
@@ -39,8 +41,9 @@ has_delay <- exists("debounce_selection", envir = asNamespace("teal.slice"))
 logger::log_threshold(logger::WARN, namespace = "teal.slice")
 
 tick_ms <- 10
-burst_gap <- 50
-n_burst <- 5
+burst_gap <- as.numeric(Sys.getenv("BENCH_GAP", "50"))
+n_burst <- as.integer(Sys.getenv("BENCH_BURST", "5"))
+stopifnot(n_burst >= 1, n_burst <= 5)
 
 make_case <- function(class, n) {
   set.seed(1)
@@ -165,6 +168,7 @@ run_case <- function(class, n) {
   pick <- function(name) median(vapply(single, `[[`, numeric(1), name))
   data.frame(
     label = label, delay = has_delay, class = class, n = n, module_ms = module_ms,
+    burst_n = n_burst, burst_gap = burst_gap,
     apply_ms = pick("apply"), filter_ms = pick("filter"), single_ms = pick("time"),
     single_runs = pick("runs"), burst_runs = burst$runs, burst_ms = burst$time
   )
