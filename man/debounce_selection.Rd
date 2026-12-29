@@ -4,12 +4,14 @@
 \alias{debounce_selection}
 \title{Delay a selection made in the filter card}
 \usage{
-debounce_selection(r, millis = 200)
+debounce_selection(r, millis = 200, id = "")
 }
 \arguments{
 \item{r}{(\code{reactive}) returning the value of the input.}
 
 \item{millis}{(\code{numeric(1)}) delay in milliseconds, \code{0} for no delay.}
+
+\item{id}{(\code{character(1)}) filter id used in the log messages.}
 }
 \value{
 \code{list} with elements:
