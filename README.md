@@ -1,0 +1,60 @@
+# teal.slice
+
+<!-- start badges -->
+[![CRAN Version](https://www.r-pkg.org/badges/version/teal.slice?color=green)](https://cran.r-project.org/package=teal.slice)
+[![Total Downloads](http://cranlogs.r-pkg.org/badges/grand-total/teal.slice?color=green)](https://cran.r-project.org/package=teal.slice)
+[![Last Month Downloads](http://cranlogs.r-pkg.org/badges/last-month/teal.slice?color=green)](https://cran.r-project.org/package=teal.slice)
+[![Last Week Downloads](http://cranlogs.r-pkg.org/badges/last-week/teal.slice?color=green)](https://cran.r-project.org/package=teal.slice)
+
+[![Check 🛠](https://github.com/pharmaverse/teal.slice/actions/workflows/check.yaml/badge.svg)](https://pharmaverse.github.io/teal.slice/main/unit-test-report/)
+[![Docs 📚](https://github.com/pharmaverse/teal.slice/actions/workflows/docs.yaml/badge.svg)](https://pharmaverse.github.io/teal.slice/)
+[![Code Coverage 📔](https://raw.githubusercontent.com/pharmaverse/teal.slice/_xml_coverage_reports/data/main/badge.svg)](https://pharmaverse.github.io/teal.slice/main/coverage-report/)
+
+![GitHub forks](https://img.shields.io/github/forks/pharmaverse/teal.slice?style=social)
+![GitHub repo stars](https://img.shields.io/github/stars/pharmaverse/teal.slice?style=social)
+
+![GitHub commit activity](https://img.shields.io/github/commit-activity/m/pharmaverse/teal.slice)
+![GitHub contributors](https://img.shields.io/github/contributors/pharmaverse/teal.slice)
+![GitHub last commit](https://img.shields.io/github/last-commit/pharmaverse/teal.slice)
+![GitHub pull requests](https://img.shields.io/github/issues-pr/pharmaverse/teal.slice)
+![GitHub repo size](https://img.shields.io/github/repo-size/pharmaverse/teal.slice)
+![GitHub language count](https://img.shields.io/github/languages/count/pharmaverse/teal.slice)
+[![Project Status: Active – The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
+[![Current Version](https://img.shields.io/github/r-package/v/pharmaverse/teal.slice/main?color=purple\&label=package%20version)](https://github.com/pharmaverse/teal.slice/tree/main)
+[![Open Issues](https://img.shields.io/github/issues-raw/pharmaverse/teal.slice?color=red\&label=open%20issues)](https://github.com/pharmaverse/teal.slice/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc)
+<!-- end badges -->
+
+`teal.slice` is an `R` library used in the development of `teal` `shiny` modules. It provides:
+
+* a class accepting an array of `data.frames` as an input, then supporting basic `dplyr` operations on the data,
+* a method returning the code needed to slice the data in the desired way,
+* a set of `shiny` modules helping to acquire the desired slice of data using a `shiny` `GUI`.
+
+teal.slice is developed by [Roche](https://roche.com), [Appsilon](https://www.appsilon.com), and the wider open-source community. [Roche](https://roche.com) and [Appsilon](https://www.appsilon.com) are copyright holders of the project, which is hosted in the [pharmaverse](https://pharmaverse.org) GitHub organisation.
+
+## Installation
+
+```r
+install.packages('teal.slice')
+```
+
+Alternatively, you might want to use the development version.
+
+```r
+# install.packages("pak")
+pak::pak("pharmaverse/teal.slice")
+```
+
+## Usage
+
+To understand how to use this package, please refer to the [Introduction to `teal.slice`](https://pharmaverse.github.io/teal.slice/latest-tag/articles/teal-slice.html) article, which provides multiple examples of code implementation.
+
+![Showcase](https://github.com/pharmaverse/teal.slice/blob/main/assets/img/showcase.gif)
+
+## Getting help
+
+If you encounter a bug or have a feature request, please file an issue. For questions, discussions, and updates, use the `teal` channel in the [`pharmaverse` slack workspace](https://pharmaverse.slack.com).
+
+## Acknowledgment
+
+teal.slice was created at [Roche](https://roche.com) and is developed together with [Appsilon](https://www.appsilon.com) and the wider open-source community. Thank you to everyone who has contributed code, reported an issue, improved the documentation, or built a module. To get involved, explore the [open issues](https://github.com/pharmaverse/teal.slice/issues) or join the #teal channel in the [pharmaverse Slack](https://pharmaverse.slack.com/).
